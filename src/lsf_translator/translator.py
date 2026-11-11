@@ -112,6 +112,7 @@ class LSFTranslator:
                 model=self.config.model,
                 messages=build_messages(text, language,
                                         targeted=self.config.few_shot_targeted,
+                                        dynamic=self.config.few_shot_dynamic,
                                         vocab=self.config.vocabulaire_lsfb_indices),
                 format=GLOSS_JSON_SCHEMA,
                 options={

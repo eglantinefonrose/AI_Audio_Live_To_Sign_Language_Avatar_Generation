@@ -214,7 +214,7 @@ code de sélection et de K. Combinable avec `--few-shot-cible` et
 `cli.py --few-shot-dynamique K`.
 
 Régénérer la banque quand le dataset d'entraînement change :
-`python -m lsf_translator.retrieval finetune/data/<sha>`.
+`uv run python -m src.lsf_translator.retrieval src/finetune/data/<sha>`.
 
 ## Format du dataset (`dataset.jsonl`)
 
