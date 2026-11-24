@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import csv
 import json
+import re
 import sys
 import unicodedata
 from functools import lru_cache
@@ -68,9 +69,36 @@ def playable(g: str) -> bool:
     return g in POINTS or g.split("-À-")[0] in vocab()
 
 
+def _base_forms(base: str) -> list[str]:
+    """Forme de base d'une glose fléchie (NOUVELLE -> NOUVEAU, PROJETS -> PROJET) :
+    le lemme (VEUT -> VOULOIR). Un participe n'est jamais ramené à son verbe (DONNÉE
+    n'est pas DONNER), ni un mot raccourci par une terminaison (ARTE n'est pas ART,
+    COURSE n'est pas COURS)."""
+    from src.lsf_translator.lexicon import INFINITIVE_RE, lemma
+    if len(base) < 3:
+        return []
+    c = lemma(base.lower()).upper()
+    participle = re.search(r"(É|ÉE|ÉS|ÉES)$", base)
+    return [] if c == base or (participle and INFINITIVE_RE.search(c)) else [c]
+
+
+def _from_base_form(base: str) -> list[str] | None:
+    """Signe LSFB d'une forme fléchie : seulement si une forme de base est dans le
+    vocabulaire (ou a un synonyme jouable) ; jamais de rapprochement approximatif."""
+    for c in _base_forms(base):
+        if c in vocab():
+            return [c]
+        if c.isascii() and _norm(c) in _by_norm():
+            return [_by_norm()[_norm(c)]]
+        if c in synonyms():
+            return list(synonyms()[c])
+    return None
+
+
 def to_lsfb(g: str) -> list[str]:
     """Glose(s) du vocabulaire LSFB pour une glose : inchangée si jouable, sinon
-    graphie du vocabulaire (sans accents -> avec), synonyme, ou telle quelle (épelée)."""
+    graphie du vocabulaire (sans accents -> avec), synonyme, forme de base du
+    vocabulaire (NOUVELLE -> NOUVEAU), ou telle quelle (épelée)."""
     if playable(g):
         return [g]
     base, sep, target = g.partition("-À-")
@@ -84,6 +112,9 @@ def to_lsfb(g: str) -> list[str]:
         if sep and len(repl) == 1:                      # REMERCIER-À-VOUS -> MERCI-À-VOUS
             return [f"{repl[0]}-À-{target}"]
         return repl
+    repl = _from_base_form(base)                        # NOUVELLE -> NOUVEAU
+    if repl:
+        return [f"{repl[0]}-À-{target}"] if sep and len(repl) == 1 else repl
     return [g]
 
 
