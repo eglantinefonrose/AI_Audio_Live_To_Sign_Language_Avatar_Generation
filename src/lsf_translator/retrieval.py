@@ -4,8 +4,8 @@ Pour chaque phrase à traduire, on prend dans une banque d'exemples (le split
 **train** d'un dataset rangé, jamais le split valid = jeu de dev, ni l'éval)
 les k paires qui lui ressemblent le plus : mêmes lemmes de contenu et même
 structure (question, interrogatif, négation, temps, possessif, lieu, nombre,
-modal, sujet, topicalisation). Elles sont placées après les exemples de base,
-la plus proche en dernier.
+modal, sujet, topicalisation), parmi les exemples du même type de phrase.
+Elles sont placées après les exemples de base, la plus proche en dernier.
 
 Régénération de la banque :
     uv run python -m src.lsf_translator.retrieval src/finetune/data/2184f8f3751e
@@ -39,6 +39,8 @@ trente quarante cinquante cent mille""".split())
 MODALS = frozenset({"pouvoir", "devoir", "vouloir"})
 PLACE_RE = re.compile(r"\b(à|au|aux|en|dans|chez)\s+(?!direct|live|retard)\w")
 STRUCTURE_WEIGHT = 0.5
+# Traits qui doivent être identiques entre la phrase et ses exemples dynamiques.
+KEY_TAGS = frozenset({"question", "négation", "topicalisation"})
 
 
 def content_lemmas(text: str) -> frozenset[str]:
@@ -97,11 +99,22 @@ def bank() -> tuple[tuple[str, tuple[str, ...], frozenset, frozenset], ...]:
     return tuple(out)
 
 
+def _key(struct: frozenset) -> frozenset:
+    return frozenset(t for t in struct if t in KEY_TAGS)
+
+
 def nearest(text: str, k: int) -> list[tuple[str, list[str]]]:
-    """Les k exemples les plus proches de `text`, le plus proche en DERNIER."""
+    """Les k exemples les plus proches de `text`, le plus proche en DERNIER. Seuls les
+    exemples de même type de phrase (question, négation, topicalisation) concourent,
+    s'il y en a au moins k : un exemple au vocabulaire proche mais à la structure
+    différente (« Ce livre, je le trouve génial » pour « Je ne connais pas cet homme »)
+    entraîne le modèle vers le mauvais ordre."""
     lem, struct = content_lemmas(text), structure(text)
-    scored = [(_dice(lem, b_lem) + STRUCTURE_WEIGHT * _jaccard(struct, b_struct), -i)
-              for i, (b_text, _, b_lem, b_struct) in enumerate(bank()) if b_text != text]
+    same = [i for i, (b_text, _, _, b_struct) in enumerate(bank())
+            if b_text != text and _key(b_struct) == _key(struct)]
+    pool = same if len(same) >= k else [i for i, b in enumerate(bank()) if b[0] != text]
+    scored = [(_dice(lem, bank()[i][2]) + STRUCTURE_WEIGHT * _jaccard(struct, bank()[i][3]), -i)
+              for i in pool]
     best = sorted(scored, reverse=True)[:k]
     return [(bank()[-i][0], list(bank()[-i][1])) for _, i in reversed(best)]
 

@@ -73,6 +73,26 @@ class LSFTranslator:
             self.config.host,
             self.config.model,
         )
+        await self._warm_up()
+
+    async def _warm_up(self) -> None:
+        """Charge le modèle en mémoire avant la première phrase : le chargement à
+        froid dépasse `request_timeout`, la première traduction serait perdue.
+        Client sans délai et mêmes options (un autre `num_ctx` rechargerait le modèle)."""
+        log.info("Chargement du modèle %s…", self.config.model)
+        try:
+            await AsyncClient(host=self.config.host).chat(
+                model=self.config.model,
+                messages=build_messages("Bonjour.", None,
+                                        targeted=self.config.few_shot_targeted,
+                                        dynamic=self.config.few_shot_dynamic,
+                                        vocab=self.config.vocabulaire_lsfb_indices),
+                options={"temperature": self.config.temperature,
+                         "num_ctx": self.config.num_ctx, "num_predict": 1},
+                keep_alive=self.config.keep_alive,
+            )
+        except Exception as exc:  # non bloquant : la traduction réessaiera
+            log.warning("Préchargement du modèle impossible : %s", exc)
 
     @staticmethod
     def _available_models(listing) -> list[str]:
