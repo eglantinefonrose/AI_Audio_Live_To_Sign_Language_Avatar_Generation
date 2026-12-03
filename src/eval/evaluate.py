@@ -29,6 +29,8 @@ Usage :
                                                          # (lsf_translator/postprocess.py)
     uv run python eval/evaluate.py --few-shot-cible      # + exemples few-shot ciblés
                                                          # (prompts.py: FEW_SHOT_TARGETED)
+    uv run python eval/evaluate.py --few-shot-dynamique 8  # + 8 exemples choisis par phrase
+                                                         # (lsf_translator/retrieval.py)
     uv run python eval/evaluate.py --dataset eval/dev.jsonl   # jeu de DEV (mise au point)
 """
 from __future__ import annotations
@@ -51,7 +53,7 @@ if str(PROJECT) not in sys.path:
 from ollama import Client
 
 from src.config import CONFIG
-from src.lsf_translator import conventions, lexicon, lsfb, postprocess
+from src.lsf_translator import conventions, lexicon, lsfb, postprocess, retrieval
 from src.lsf_translator.prompts import (
     FEW_SHOT_EXAMPLES,
     FEW_SHOT_TARGETED,
@@ -111,7 +113,9 @@ def _sha(data: bytes) -> str:
 
 
 def prompt_hash(mode: str = "prod", targeted: bool = False) -> str:
-    """Hash du prompt assemblé : change dès que le système ou un exemple change."""
+    """Hash du prompt assemblé : change dès que le système ou un exemple change.
+    Les exemples dynamiques varient par phrase : ils sont versionnés à part
+    (dynamic_hash)."""
     if mode == "rules-only":
         return _sha(TRAIN_SYSTEM.encode("utf-8"))
     examples = FEW_SHOT_EXAMPLES + (FEW_SHOT_TARGETED if targeted else [])
@@ -123,11 +127,17 @@ def few_shot_hash() -> str:
     return _sha(repr(FEW_SHOT_TARGETED).encode("utf-8"))
 
 
+def dynamic_hash(k: int) -> str:
+    """Version du few-shot dynamique : banque + code de sélection + k."""
+    src = inspect.getsource(retrieval).encode("utf-8")
+    return _sha(src + retrieval.BANK_PATH.read_bytes() + f"k={k}".encode())
+
+
 def messages_for(text: str, language: str, mode: str = "prod",
-                 targeted: bool = False, vocab: bool = False) -> list[dict]:
+                 targeted: bool = False, vocab: bool = False, dynamic: int = 0) -> list[dict]:
     if mode == "rules-only":
         return build_rules_only_messages(text, language, vocab=vocab)
-    return build_messages(text, language, targeted=targeted, vocab=vocab)
+    return build_messages(text, language, targeted=targeted, vocab=vocab, dynamic=dynamic)
 
 
 def vocab_hash() -> str:
@@ -218,12 +228,13 @@ def format_training(t: dict | None) -> str:
 
 
 def measure_prompt_tokens(client: Client, model: str, rows: list[dict],
-                          mode: str = "prod", targeted: bool = False, vocab: bool = False) -> int | None:
+                          mode: str = "prod", targeted: bool = False, vocab: bool = False,
+                          dynamic: int = 0) -> int | None:
     """Taille réelle du prompt (num_ctx large) pour détecter une troncature."""
     longest = max((r["text"] for r in rows), key=len)
     try:
         r = client.chat(
-            model=model, messages=messages_for(longest, "fr", mode, targeted, vocab),
+            model=model, messages=messages_for(longest, "fr", mode, targeted, vocab, dynamic),
             format=GLOSS_JSON_SCHEMA, options={"num_ctx": 8192, "temperature": 0.0},
         )
         return r.get("prompt_eval_count")
@@ -233,9 +244,10 @@ def measure_prompt_tokens(client: Client, model: str, rows: list[dict],
 
 # -- appel LLM -----------------------------------------------------------
 def translate(client: Client, model: str, text: str, language: str,
-              mode: str = "prod", targeted: bool = False, vocab: bool = False) -> list[str]:
+              mode: str = "prod", targeted: bool = False, vocab: bool = False,
+              dynamic: int = 0) -> list[str]:
     r = client.chat(
-        model=model, messages=messages_for(text, language, mode, targeted, vocab),
+        model=model, messages=messages_for(text, language, mode, targeted, vocab, dynamic),
         format=GLOSS_JSON_SCHEMA,
         options={"temperature": 0.0, "num_ctx": CONFIG.ollama.num_ctx},
     )
@@ -333,6 +345,10 @@ def main() -> int:
     ap.add_argument("--few-shot-cible", dest="few_shot_cible", action="store_true",
                     help="Ajoute au prompt de prod les exemples few-shot ciblés "
                          "(lsf_translator/prompts.py: FEW_SHOT_TARGETED).")
+    ap.add_argument("--few-shot-dynamique", dest="few_shot_dynamique", type=int, default=0,
+                    metavar="K",
+                    help="Ajoute au prompt de prod les K exemples de la banque les plus "
+                         "proches de chaque phrase (lsf_translator/retrieval.py).")
     ap.add_argument("--vocab-lsfb", dest="vocab_lsfb", action="store_true",
                     help="Vocabulaire LSFB (lsf_translator/lsfb.py) : gloses ramenées au vocabulaire "
                          "jouable par l'avatar (PÈRE -> PAPA…), après le post-traitement s'il est actif.")
@@ -348,16 +364,20 @@ def main() -> int:
     ap.add_argument("--label", default="(sans label)",
                     help="Description courte du run (ex. 'ajout lexique').")
     args = ap.parse_args()
-    if args.few_shot_cible and args.prompt != "prod":
-        ap.error("--few-shot-cible complète le prompt de prod : utilise --prompt prod.")
+    if (args.few_shot_cible or args.few_shot_dynamique) and args.prompt != "prod":
+        ap.error("--few-shot-cible / --few-shot-dynamique complètent le prompt de prod : "
+                 "utilise --prompt prod.")
+    k = args.few_shot_dynamique
     # Méthodes actives, dans l'ordre de la chaîne (prompt puis sortie).
     active = [m for m, on in (("indices-lsfb", args.indices_lsfb),
                               ("few-shot-cible", args.few_shot_cible),
+                              (f"few-shot-dynamique-k{k}", k > 0),
                               ("post-traitement", args.postprocess),
                               ("vocabulaire-lsfb", args.vocab_lsfb)) if on]
     method = "+".join(active) or "aucune"
     hashes = {"indices-lsfb": vocab_hash, "vocabulaire-lsfb": vocab_hash,
-              "few-shot-cible": few_shot_hash, "post-traitement": postprocess_hash}
+              "few-shot-cible": few_shot_hash, "post-traitement": postprocess_hash,
+              f"few-shot-dynamique-k{k}": lambda: dynamic_hash(k)}
     method_hash = "+".join(hashes[m]() for m in active) or None
 
     rows = [json.loads(l) for l in
@@ -381,7 +401,7 @@ def main() -> int:
     for row in rows:
         gold = row["glosses"]
         pred = translate(client, args.model, row["text"], row.get("language", "fr"),
-                         args.prompt, args.few_shot_cible, args.indices_lsfb)
+                         args.prompt, args.few_shot_cible, args.indices_lsfb, k)
         extra: dict = {}
         if args.postprocess:
             extra["raw"] = pred
@@ -438,7 +458,7 @@ def main() -> int:
     if args.save or args.out:
         commit, dirty = git_info()
         tokens = measure_prompt_tokens(client, args.model, rows, args.prompt,
-                                       args.few_shot_cible, args.indices_lsfb)
+                                       args.few_shot_cible, args.indices_lsfb, k)
         ds_sha = _sha(Path(args.dataset).read_bytes())
         # Un essai --out seul ne fige pas le dataset (pas de record archivé).
         snapshot = snapshot_dataset(Path(args.dataset), ds_sha) if args.save \
@@ -458,7 +478,7 @@ def main() -> int:
             "method_hash": method_hash,
             "num_ctx": CONFIG.ollama.num_ctx,
             "few_shot": (len(FEW_SHOT_EXAMPLES)
-                         + (len(FEW_SHOT_TARGETED) if args.few_shot_cible else 0))
+                         + (len(FEW_SHOT_TARGETED) if args.few_shot_cible else 0) + k)
                         if args.prompt == "prod" else 0,
             "prompt_tokens": tokens,
             "dataset": _rel(Path(args.dataset)),

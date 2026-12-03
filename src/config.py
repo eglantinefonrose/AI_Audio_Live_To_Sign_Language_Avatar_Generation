@@ -59,9 +59,9 @@ class OllamaConfig:
 
     host: str = "http://localhost:11434"
     # Doit être un modèle réellement installé (`ollama list`). Surchargeable
-    # via --model. gemma2:9b retenu après comparaison : meilleur en français et
-    # plus fidèle au texte source (~5.4 Go, tient sur M1 16 Go avec le STT).
-    model: str = "gemma2:9b"
+    # via --model. lsf-gemma9b:v1 : gemma2:9b fine-tuné sur les gloses (src/finetune),
+    # meilleur score de eval/RESULTS.md avec les options ci-dessous (~5.8 Go).
+    model: str = "lsf-gemma9b:v1"
     request_timeout: float = 30.0
     # Maintient le modèle chargé entre deux appels => latence minimale.
     keep_alive: str = "10m"
@@ -71,16 +71,16 @@ class OllamaConfig:
     num_ctx: int = 4_096
     # Post-traitement déterministe des gloses (lsf_translator/postprocess.py),
     # mesuré dans eval/RESULTS.md (eval/evaluate.py --postprocess).
-    postprocess: bool = False
+    postprocess: bool = True
     # Exemples few-shot ciblés ajoutés au prompt (prompts.py: FEW_SHOT_TARGETED),
     # mesurés dans eval/RESULTS.md (eval/evaluate.py --few-shot-cible).
-    few_shot_targeted: bool = False
+    few_shot_targeted: bool = True
     # Few-shot dynamique : nb d'exemples choisis phrase par phrase dans la banque
     # (lsf_translator/retrieval.py) ; 0 = désactivé (eval/evaluate.py --few-shot-dynamique).
-    few_shot_dynamic: int = 0
+    few_shot_dynamic: int = 6
     # Vocabulaire LSFB (lsf_translator/lsfb.py) : le post-traitement ramène les gloses
     # au vocabulaire jouable par l'avatar (PÈRE -> PAPA…). Le prompt ne change pas.
-    vocabulaire_lsfb: bool = False
+    vocabulaire_lsfb: bool = True
     # Indications LSFB dans le prompt (signes disponibles pour la phrase) : seulement
     # pour un modèle entraîné avec (dataset construit avec --indices-lsfb) ; elles
     # dégradent un modèle qui ne les a jamais vues (cf. eval/README.md).

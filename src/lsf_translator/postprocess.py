@@ -2,9 +2,10 @@
 
 Applique, à partir de la phrase source, les règles de CONVENTIONS.md qui se
 vérifient mécaniquement et que le modèle ne suit pas toujours : forme, pronoms,
-mots-outils, lexique imposé, orthographe des mots source, gloses inventées,
-verbes directionnels, possessifs, ils/elles -> EUX, temps (AVANT/BIENTÔT, temps
-explicite en tête), négation et marqueur interrogatif en fin.
+mots-outils, lexique imposé, orthographe des mots source, gloses inventées ou
+déformées, verbes directionnels, possessifs, ils/elles -> EUX, temps
+(AVANT/BIENTÔT, temps explicite en tête), adverbe oublié (encore, déjà…),
+négation et marqueur interrogatif en fin.
 
 Garde-fou : appliqué aux gloses de RÉFÉRENCE (train + dev), il ne doit rien
 changer (`python -m lsf_translator.postprocess`). Une règle qui modifie une
@@ -204,7 +205,9 @@ def _attribute_form(ctx: _Ctx, x: str) -> str | None:
             j -= 1
         if j < 0 or ctx.toks[j] not in COPULA:
             continue
-        w = t[:-1] if t.endswith("s") and len(t) > 3 else t
+        # Pluriel retiré seulement s'il reste un mot (« polluées » oui, « retransmis » non).
+        w = t[:-1] if t.endswith("s") and len(t) > 3 and (
+            t.endswith("es") or t.endswith("és") or _is_french_word(t[:-1])) else t
         if w.endswith("ée"):
             return w[:-1].upper()                       # polluée -> POLLUÉ
         lm = ctx.lemmas[k]
@@ -308,6 +311,29 @@ def r_inventees(ctx: _Ctx, g: list[str]) -> list[str]:
 def _lsfb_sign(x: str) -> bool:
     from src.lsf_translator.lsfb import playable
     return playable(x)
+
+
+def r_deformees(ctx: _Ctx, g: list[str]) -> list[str]:
+    """Doublon déformé d'une glose déjà présente (modèle quantifié : PHONÉ à côté de
+    TÉLÉPHONE, VOITURE à côté de VOTER) : supprimé. Une graphie inconnue proche d'une
+    autre glose, ou une glose sans lien avec la phrase proche d'une glose qui en a un."""
+    lex = _known(ctx)
+    exact = ctx.src_upper | ctx.lemma_upper | ctx.verbs
+    out = []
+    for i, x in enumerate(g):
+        base = x.split("-À-")[0]
+        if base in CLOSED_CLASS or base in exact or base.isdigit():
+            out.append(x)
+            continue
+        others = [y.split("-À-")[0] for j, y in enumerate(g) if j != i and y != x]
+        unknown = not all(p in lex for p in base.split("-") if p)
+        if any(_ratio(base, y) >= 0.7 for y in others if y not in CLOSED_CLASS) and unknown:
+            continue
+        if not ctx.supported(x) and any(_ratio(base, y) >= 0.6 and ctx.supported(y)
+                                        for y in others if y not in CLOSED_CLASS):
+            continue
+        out.append(x)
+    return out
 
 
 def r_doublons(ctx: _Ctx, g: list[str]) -> list[str]:
@@ -531,6 +557,26 @@ def r_lieu(ctx: _Ctx, g: list[str]) -> list[str]:
     return rest[:k] + places + rest[k:]
 
 
+# Adverbes de fréquence / d'aspect : un mot que le modèle oublie souvent, et sans
+# ambiguïté de sens ; « pas encore », « toujours pas » sont laissés au modèle.
+ASPECT_ADVERBS = {"encore": "ENCORE", "déjà": "DÉJÀ", "toujours": "TOUJOURS", "souvent": "SOUVENT"}
+
+
+def r_adverbes(ctx: _Ctx, g: list[str]) -> list[str]:
+    """Adverbe de la phrase oublié : ajouté après le verbe (et le modal), avant la
+    négation et l'interrogatif (`PLUIE ENCORE QUESTION`)."""
+    g = list(g)
+    for k, t in enumerate(ctx.toks):
+        gl = ASPECT_ADVERBS.get(t)
+        near = ctx.toks[max(0, k - 1):k + 2]
+        if gl and gl not in g and "pas" not in near and "plus" not in near:
+            i = _tail(g)
+            while i > 0 and g[i - 1] in NEGATIONS:
+                i -= 1
+            g.insert(i, gl)
+    return g
+
+
 def r_negation(ctx: _Ctx, g: list[str]) -> list[str]:
     if not NEG_RE.search(ctx.text):
         return g
@@ -541,6 +587,8 @@ def r_negation(ctx: _Ctx, g: list[str]) -> list[str]:
         g.remove("NON")
     if re.search(r"\b(ne|n')\b.*\bplus\b", ctx.low) and "PLUS" in g:
         g.remove("PLUS")   # « ne … plus » -> NON seul
+    if re.search(r"\bdu tout\b", ctx.low) and "TOUT" in g:
+        g.remove("TOUT")   # « pas du tout » -> NON seul (intensif non glosé)
     negs = [x for x in g if x in NEGATIONS]
     if not negs:
         negs = [specific or "NON"]
@@ -588,9 +636,10 @@ def r_lsfb(ctx: _Ctx, g: list[str]) -> list[str]:
 RULES = [
     ("forme", r_forme), ("pronoms", r_pronoms), ("mots-outils", r_mots_outils),
     ("lexique", r_lexique), ("orthographe", r_orthographe), ("inventées", r_inventees),
-    ("doublons", r_doublons), ("directionnel", r_directionnel), ("possessifs", r_possessifs),
+    ("déformées", r_deformees), ("doublons", r_doublons), ("directionnel", r_directionnel),
+    ("possessifs", r_possessifs),
     ("eux", r_eux), ("temps", r_temps), ("nombres", r_nombres), ("lieu", r_lieu),
-    ("négation", r_negation), ("question", r_question),
+    ("adverbes", r_adverbes), ("négation", r_negation), ("question", r_question),
     ("connecteur", r_connecteur), ("lsfb", r_lsfb),
 ]
 

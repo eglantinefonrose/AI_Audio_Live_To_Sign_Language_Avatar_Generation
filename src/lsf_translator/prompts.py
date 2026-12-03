@@ -195,7 +195,8 @@ def _assistant_example(glosses: list[str]) -> str:
 
 
 def build_messages(text: str, language: str | None = None,
-                   targeted: bool = False, vocab: bool = False) -> list[dict]:
+                   targeted: bool = False, vocab: bool = False,
+                   dynamic: int = 0) -> list[dict]:
     """Assemble la liste de messages complète pour l'appel au LLM.
 
     Structure : [système] + [paires user/assistant d'exemples] + [phrase réelle].
@@ -203,12 +204,18 @@ def build_messages(text: str, language: str | None = None,
     prompt système) ancre fortement le format de sortie JSON et le style des
     gloses — c'est la bonne pratique de few-shot avec une API de chat.
 
-    `targeted` ajoute FEW_SHOT_TARGETED après les exemples de base. `vocab` guide le
+    `targeted` ajoute FEW_SHOT_TARGETED après les exemples de base ; `dynamic` (k > 0)
+    ajoute ensuite les k exemples de la banque les plus proches de la phrase
+    (lsf_translator/retrieval.py), le plus proche en dernier. `vocab` guide le
     modèle vers le vocabulaire LSFB : indications dans chaque message utilisateur et
     réponses des exemples converties (PÈRE -> PAPA…), pour rester cohérent.
     """
     messages: list[dict] = [{"role": "system", "content": SYSTEM_PROMPT}]
     examples = FEW_SHOT_EXAMPLES + (FEW_SHOT_TARGETED if targeted else [])
+    if dynamic:
+        from src.lsf_translator.retrieval import nearest
+        seen = {t for t, _ in examples}
+        examples = examples + [e for e in nearest(text, dynamic) if e[0] not in seen]
     if vocab:
         from src.lsf_translator.lsfb import convert
         examples = [(src, convert(g)) for src, g in examples]

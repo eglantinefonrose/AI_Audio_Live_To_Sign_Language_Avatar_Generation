@@ -1,0 +1,398 @@
+{"text": "Mes amis arrivent demain.", "glosses": ["DEMAIN", "AMI", "MOI", "ARRIVER"]}
+{"text": "Tu nous montres le chemin ?", "glosses": ["TOI", "CHEMIN", "MONTRER-À-NOUS", "QUESTION"]}
+{"text": "Tu as oublié ton sac.", "glosses": ["AVANT", "TOI", "SAC", "TOI", "OUBLIER"]}
+{"text": "J'aime le chocolat.", "glosses": ["MOI", "CHOCOLAT", "AIMER"]}
+{"text": "Tu vas adorer ce livre.", "glosses": ["BIENTÔT", "TOI", "LIVRE", "AIMER", "BEAUCOUP"]}
+{"text": "Ce week-end, ils font du vélo.", "glosses": ["WEEK-END", "EUX", "VÉLO", "FAIRE"]}
+{"text": "L'équipe a publié le code.", "glosses": ["AVANT", "ÉQUIPE", "CODE", "PUBLIER"]}
+{"text": "Hier matin, j'ai raté le bus.", "glosses": ["HIER", "MATIN", "MOI", "BUS", "RATER"]}
+{"text": "Tu as vu le match en direct ?", "glosses": ["AVANT", "TOI", "MATCH", "VOIR", "DIRECT", "QUESTION"]}
+{"text": "Comment on entraîne un modèle ?", "glosses": ["NOUS", "MODÈLE", "ENTRAÎNER", "COMMENT"]}
+{"text": "Donc, le résultat est positif.", "glosses": ["RÉSULTAT", "POSITIF"]}
+{"text": "Qui vient à la réunion demain ?", "glosses": ["DEMAIN", "RÉUNION", "VENIR", "QUI"]}
+{"text": "Elle veut changer de voiture.", "glosses": ["LUI", "VOITURE", "CHANGER", "VOULOIR"]}
+{"text": "Mon fils joue au football.", "glosses": ["FILS", "MOI", "FOOTBALL", "JOUER"]}
+{"text": "Que fait ton père ?", "glosses": ["PÈRE", "TOI", "FAIRE", "QUOI"]}
+{"text": "Je ne regarde pas la télévision.", "glosses": ["MOI", "TÉLÉVISION", "REGARDER", "NON"]}
+{"text": "Nous avons trois chats noirs.", "glosses": ["NOUS", "CHAT", "NOIR", "TROIS"]}
+{"text": "Les nouveaux étudiants arrivent.", "glosses": ["ÉTUDIANT", "NOUVEAU", "ARRIVER"]}
+{"text": "Tout à l'heure, j'ai vu ton frère.", "glosses": ["AVANT", "MOI", "FRÈRE", "TOI", "VOIR"]}
+{"text": "Nous n'avons pas assez de données.", "glosses": ["NOUS", "DONNÉE", "ASSEZ", "NON"]}
+{"text": "Nous avons testé trois modèles.", "glosses": ["AVANT", "NOUS", "MODÈLE", "TROIS", "TESTER"]}
+{"text": "Nous partirons en Espagne.", "glosses": ["BIENTÔT", "ESPAGNE", "NOUS", "PARTIR"]}
+{"text": "Elle traduit l'interview en direct.", "glosses": ["LUI", "INTERVIEW", "TRADUIRE", "DIRECT"]}
+{"text": "On regarde le live ensemble ?", "glosses": ["NOUS", "DIRECT", "REGARDER", "ENSEMBLE", "QUESTION"]}
+{"text": "Ils te demandent pardon.", "glosses": ["EUX", "PARDON", "DEMANDER-À-TOI"]}
+{"text": "Nous avons besoin de plus de données.", "glosses": ["NOUS", "DONNÉE", "PLUS", "BESOIN"]}
+{"text": "On commence maintenant ?", "glosses": ["MAINTENANT", "NOUS", "COMMENCER", "QUESTION"]}
+{"text": "Pour terminer, je réponds à vos questions.", "glosses": ["ENFIN", "MOI", "QUESTION", "VOUS", "RÉPONDRE"]}
+{"text": "Il présente la météo en direct.", "glosses": ["LUI", "MÉTÉO", "PRÉSENTER", "DIRECT"]}
+{"text": "Il y a trop de bruit ici.", "glosses": ["ICI", "BRUIT", "TROP"]}
+{"text": "On mange ensemble ce midi ?", "glosses": ["MIDI", "NOUS", "MANGER", "ENSEMBLE", "QUESTION"]}
+{"text": "Je vous présente notre équipe.", "glosses": ["MOI", "ÉQUIPE", "NOUS", "PRÉSENTER-À-VOUS"]}
+{"text": "Ce matin, il a plu très fort.", "glosses": ["MATIN", "PLEUVOIR", "FORT", "TRÈS"]}
+{"text": "Elle aime la musique ?", "glosses": ["LUI", "MUSIQUE", "AIMER", "QUESTION"]}
+{"text": "Tu ne réponds jamais au téléphone.", "glosses": ["TOI", "TÉLÉPHONE", "RÉPONDRE", "JAMAIS"]}
+{"text": "Pour terminer, merci à tous.", "glosses": ["ENFIN", "TOUT", "MERCI"]}
+{"text": "Je leur donne rendez-vous à la gare.", "glosses": ["GARE", "MOI", "RENDEZ-VOUS", "DONNER-À-EUX"]}
+{"text": "Nous te répondons rapidement.", "glosses": ["NOUS", "RÉPONDRE-À-TOI", "VITE"]}
+{"text": "Pour finir, je range mes affaires.", "glosses": ["ENFIN", "MOI", "AFFAIRE", "MOI", "RANGER"]}
+{"text": "Tu viens au cinéma ce soir ?", "glosses": ["SOIR", "CINÉMA", "TOI", "VENIR", "QUESTION"]}
+{"text": "Elle peut t'accompagner.", "glosses": ["LUI", "ACCOMPAGNER-À-TOI", "POUVOIR"]}
+{"text": "Les maths, tu aimes ça ?", "glosses": ["MATHS", "TOI", "AIMER", "QUESTION"]}
+{"text": "Où sont mes lunettes ?", "glosses": ["LUNETTES", "MOI", "OÙ"]}
+{"text": "Nous devons partir maintenant.", "glosses": ["MAINTENANT", "NOUS", "PARTIR", "DEVOIR"]}
+{"text": "Dans le train, j'ai lu un livre.", "glosses": ["AVANT", "TRAIN", "MOI", "LIVRE", "LIRE"]}
+{"text": "Au restaurant, j'ai mangé du poisson.", "glosses": ["AVANT", "RESTAURANT", "MOI", "POISSON", "MANGER"]}
+{"text": "Kyutai développe un modèle de parole.", "glosses": ["KYUTAI", "MODÈLE", "PAROLE", "DÉVELOPPER"]}
+{"text": "Cette méthode est très rapide.", "glosses": ["MÉTHODE", "RAPIDE", "TRÈS"]}
+{"text": "Hier, il a neigé à Lyon.", "glosses": ["HIER", "LYON", "NEIGER"]}
+{"text": "Ce modèle est pré-entraîné sur du texte.", "glosses": ["MODÈLE", "TEXTE", "PRÉ-ENTRAÎNÉ"]}
+{"text": "Nous comparons le machine learning et le deep learning.", "glosses": ["NOUS", "MACHINE-LEARNING", "DEEP-LEARNING", "COMPARER"]}
+{"text": "C'est très important.", "glosses": ["IMPORTANT", "TRÈS"]}
+{"text": "Nous aimons notre quartier.", "glosses": ["NOUS", "QUARTIER", "NOUS", "AIMER"]}
+{"text": "Elle a changé de travail.", "glosses": ["AVANT", "LUI", "TRAVAIL", "CHANGER"]}
+{"text": "Vos enfants sont adorables.", "glosses": ["ENFANT", "VOUS", "ADORABLE"]}
+{"text": "Hier soir, j'ai regardé un film.", "glosses": ["HIER", "SOIR", "MOI", "FILM", "REGARDER"]}
+{"text": "À la gare, le train attend.", "glosses": ["GARE", "TRAIN", "ATTENDRE"]}
+{"text": "Tu vas réussir.", "glosses": ["BIENTÔT", "TOI", "RÉUSSIR"]}
+{"text": "Le random forest classe les données.", "glosses": ["RANDOM-FOREST", "DONNÉE", "CLASSER"]}
+{"text": "Quand commence l'entraînement du modèle ?", "glosses": ["ENTRAÎNEMENT", "MODÈLE", "COMMENCER", "QUAND"]}
+{"text": "Il cherche son chat.", "glosses": ["LUI", "CHAT", "LUI", "CHERCHER"]}
+{"text": "Pour finir, nous publions le code.", "glosses": ["ENFIN", "NOUS", "CODE", "PUBLIER"]}
+{"text": "Combien d'images contient le dataset ?", "glosses": ["DATASET", "IMAGE", "CONTENIR", "COMBIEN"]}
+{"text": "Nous ne voulons rien changer.", "glosses": ["NOUS", "CHANGER", "VOULOIR", "RIEN"]}
+{"text": "Quand tu reviens ?", "glosses": ["TOI", "REVENIR", "QUAND"]}
+{"text": "Nous avons nettoyé la cuisine.", "glosses": ["AVANT", "NOUS", "CUISINE", "NETTOYER"]}
+{"text": "Ce film est ennuyeux.", "glosses": ["FILM", "ENNUYEUX"]}
+{"text": "Elle apprend à conduire.", "glosses": ["LUI", "CONDUIRE", "APPRENDRE"]}
+{"text": "Tu peux me prêter ton stylo ?", "glosses": ["TOI", "STYLO", "TOI", "PRÊTER-À-MOI", "POUVOIR", "QUESTION"]}
+{"text": "Mon ordinateur est lent.", "glosses": ["ORDINATEUR", "MOI", "LENT"]}
+{"text": "Ils ne veulent pas partir.", "glosses": ["EUX", "PARTIR", "VOULOIR", "NON"]}
+{"text": "Ils ne répondent jamais.", "glosses": ["EUX", "RÉPONDRE", "JAMAIS"]}
+{"text": "Au parc, nous promenons le chien.", "glosses": ["PARC", "NOUS", "CHIEN", "PROMENER"]}
+{"text": "Pour terminer, regardons un exemple.", "glosses": ["ENFIN", "NOUS", "EXEMPLE", "REGARDER"]}
+{"text": "Tu ne dois pas fumer ici.", "glosses": ["ICI", "TOI", "FUMER", "DEVOIR", "NON"]}
+{"text": "Vous pouvez suivre le cours en direct.", "glosses": ["VOUS", "COURS", "SUIVRE", "POUVOIR", "DIRECT"]}
+{"text": "La semaine dernière, elle était malade.", "glosses": ["SEMAINE-DERNIÈRE", "LUI", "MALADE"]}
+{"text": "Nous évaluons le modèle.", "glosses": ["NOUS", "MODÈLE", "ÉVALUER"]}
+{"text": "En conclusion, il faut plus de données.", "glosses": ["ENFIN", "DONNÉE", "PLUS", "FALLOIR"]}
+{"text": "Les résultats sont bons.", "glosses": ["RÉSULTAT", "BON"]}
+{"text": "La détection fonctionne en direct.", "glosses": ["DÉTECTION", "FONCTIONNER", "DIRECT"]}
+{"text": "Demain, nous visitons Rome.", "glosses": ["DEMAIN", "NOUS", "ROME", "VISITER"]}
+{"text": "Ils nous ont montré leurs résultats.", "glosses": ["AVANT", "EUX", "RÉSULTAT", "EUX", "MONTRER-À-NOUS"]}
+{"text": "Je prends le bus pour aller au travail.", "glosses": ["TRAVAIL", "MOI", "BUS", "PRENDRE"]}
+{"text": "Elle ne veut plus travailler ici.", "glosses": ["ICI", "LUI", "TRAVAILLER", "VOULOIR", "NON"]}
+{"text": "Il nous explique le problème.", "glosses": ["LUI", "PROBLÈME", "EXPLIQUER-À-NOUS"]}
+{"text": "Vous nous informez du changement ?", "glosses": ["VOUS", "CHANGEMENT", "INFORMER-À-NOUS", "QUESTION"]}
+{"text": "J'ai une petite maison.", "glosses": ["MOI", "MAISON", "PETIT"]}
+{"text": "Leurs résultats sont meilleurs.", "glosses": ["RÉSULTAT", "EUX", "MEILLEUR"]}
+{"text": "Il va pleuvoir.", "glosses": ["BIENTÔT", "PLEUVOIR"]}
+{"text": "Combien coûte ce livre ?", "glosses": ["LIVRE", "COÛTER", "COMBIEN"]}
+{"text": "Le fromage, mon père adore ça.", "glosses": ["FROMAGE", "PÈRE", "MOI", "AIMER", "BEAUCOUP"]}
+{"text": "On peut se voir demain ?", "glosses": ["DEMAIN", "NOUS", "VOIR", "POUVOIR", "QUESTION"]}
+{"text": "J'ai fini le rapport.", "glosses": ["AVANT", "MOI", "RAPPORT", "FINIR"]}
+{"text": "Elle ne mange pas de viande.", "glosses": ["LUI", "VIANDE", "MANGER", "NON"]}
+{"text": "La LoRA réduit la mémoire nécessaire.", "glosses": ["LORA", "MÉMOIRE", "NÉCESSAIRE", "RÉDUIRE"]}
+{"text": "Tu travailles à Paris ?", "glosses": ["PARIS", "TOI", "TRAVAILLER", "QUESTION"]}
+{"text": "Tu regardes la course en direct ?", "glosses": ["TOI", "COURSE", "REGARDER", "DIRECT", "QUESTION"]}
+{"text": "Au bureau, tout le monde travaille beaucoup.", "glosses": ["BUREAU", "TOUT-LE-MONDE", "TRAVAILLER", "BEAUCOUP"]}
+{"text": "Qui parle en direct ce soir ?", "glosses": ["SOIR", "PARLER", "DIRECT", "QUI"]}
+{"text": "Tu as fini ton travail ?", "glosses": ["AVANT", "TOI", "TRAVAIL", "TOI", "FINIR", "QUESTION"]}
+{"text": "Pourquoi le site ne marche pas ?", "glosses": ["SITE", "MARCHER", "NON", "POURQUOI"]}
+{"text": "Le soir, nous regardons les étoiles.", "glosses": ["SOIR", "NOUS", "ÉTOILE", "REGARDER"]}
+{"text": "Le chat a cassé le vase.", "glosses": ["AVANT", "CHAT", "VASE", "CASSER"]}
+{"text": "Le direct a été coupé.", "glosses": ["AVANT", "DIRECT", "COUPER"]}
+{"text": "L'algorithme classe les images automatiquement.", "glosses": ["ALGORITHME", "IMAGE", "CLASSER", "AUTOMATIQUE"]}
+{"text": "Je ne connais personne ici.", "glosses": ["ICI", "MOI", "CONNAÎTRE", "PERSONNE"]}
+{"text": "Il ne mange pas de poisson.", "glosses": ["LUI", "POISSON", "MANGER", "NON"]}
+{"text": "Tu viendras à la fête ?", "glosses": ["BIENTÔT", "FÊTE", "TOI", "VENIR", "QUESTION"]}
+{"text": "Tout à l'heure, tu viendras me chercher.", "glosses": ["BIENTÔT", "TOI", "VENIR", "CHERCHER-À-MOI"]}
+{"text": "Je t'apprends la LSF.", "glosses": ["MOI", "LSF", "APPRENDRE-À-TOI"]}
+{"text": "Les sous-titres apparaissent en direct.", "glosses": ["SOUS-TITRE", "APPARAÎTRE", "DIRECT"]}
+{"text": "Je lave la voiture le samedi.", "glosses": ["SAMEDI", "MOI", "VOITURE", "LAVER"]}
+{"text": "Mon collègue m'aide beaucoup.", "glosses": ["COLLÈGUE", "MOI", "AIDER-À-MOI", "BEAUCOUP"]}
+{"text": "Je ne trouve pas mes clés.", "glosses": ["MOI", "CLÉ", "MOI", "TROUVER", "NON"]}
+{"text": "Nous avons gagné le concours.", "glosses": ["AVANT", "NOUS", "CONCOURS", "GAGNER"]}
+{"text": "Le dataset, nous le nettoyons.", "glosses": ["DATASET", "NOUS", "NETTOYER"]}
+{"text": "Pour conclure, je remercie mon équipe.", "glosses": ["ENFIN", "MOI", "ÉQUIPE", "MOI", "REMERCIER"]}
+{"text": "Ils doivent travailler samedi.", "glosses": ["SAMEDI", "EUX", "TRAVAILLER", "DEVOIR"]}
+{"text": "Le cours va commencer.", "glosses": ["BIENTÔT", "COURS", "COMMENCER"]}
+{"text": "Tu peux répéter ?", "glosses": ["TOI", "RÉPÉTER", "POUVOIR", "QUESTION"]}
+{"text": "Tu dois prendre ton médicament.", "glosses": ["TOI", "MÉDICAMENT", "TOI", "PRENDRE", "DEVOIR"]}
+{"text": "Au marché, j'achète des légumes.", "glosses": ["MARCHÉ", "MOI", "LÉGUME", "ACHETER"]}
+{"text": "Les enfants jouent dans la cour.", "glosses": ["COUR", "ENFANT", "JOUER"]}
+{"text": "Ta mère va bien ?", "glosses": ["MÈRE", "TOI", "ÇA-VA", "QUESTION"]}
+{"text": "Personne ne répond.", "glosses": ["RÉPONDRE", "PERSONNE"]}
+{"text": "Je dois finir ce chapitre.", "glosses": ["MOI", "CHAPITRE", "FINIR", "DEVOIR"]}
+{"text": "Du coup, nous avons annulé la réunion.", "glosses": ["AVANT", "NOUS", "RÉUNION", "ANNULER"]}
+{"text": "Le petit garçon pleure.", "glosses": ["GARÇON", "PETIT", "PLEURER"]}
+{"text": "Il ne fume plus.", "glosses": ["LUI", "FUMER", "NON"]}
+{"text": "Demain soir, nous dînons chez Paul.", "glosses": ["DEMAIN", "SOIR", "PAUL", "NOUS", "DÎNER"]}
+{"text": "L'overfitting est un problème fréquent.", "glosses": ["OVERFITTING", "PROBLÈME", "FRÉQUENT"]}
+{"text": "Le débat passe en direct demain ?", "glosses": ["DEMAIN", "DÉBAT", "PASSER", "DIRECT", "QUESTION"]}
+{"text": "Elle va déménager.", "glosses": ["BIENTÔT", "LUI", "DÉMÉNAGER"]}
+{"text": "Le live est terminé.", "glosses": ["DIRECT", "TERMINÉ"]}
+{"text": "Donc, tu as raison.", "glosses": ["TOI", "RAISON"]}
+{"text": "J'ai oublié mon mot de passe.", "glosses": ["AVANT", "MOI", "MOT-DE-PASSE", "MOI", "OUBLIER"]}
+{"text": "Tu m'écris un message ?", "glosses": ["TOI", "MESSAGE", "ÉCRIRE-À-MOI", "QUESTION"]}
+{"text": "Le transformer traite les phrases en parallèle.", "glosses": ["TRANSFORMER", "PHRASE", "TRAITER", "PARALLÈLE"]}
+{"text": "Vous parlez anglais ?", "glosses": ["VOUS", "ANGLAIS", "PARLER", "QUESTION"]}
+{"text": "En conclusion, les résultats sont encourageants.", "glosses": ["ENFIN", "RÉSULTAT", "ENCOURAGEANT"]}
+{"text": "Où est la gare ?", "glosses": ["GARE", "OÙ"]}
+{"text": "Elle est venue seule.", "glosses": ["AVANT", "LUI", "VENIR", "SEUL"]}
+{"text": "Ton frère travaille demain ?", "glosses": ["DEMAIN", "FRÈRE", "TOI", "TRAVAILLER", "QUESTION"]}
+{"text": "Le magasin est ouvert ?", "glosses": ["MAGASIN", "OUVERT", "QUESTION"]}
+{"text": "Le ciel est gris.", "glosses": ["CIEL", "GRIS"]}
+{"text": "Je lance le fine tuning ce soir.", "glosses": ["SOIR", "MOI", "FINE-TUNING", "LANCER"]}
+{"text": "Tu as pris le train ?", "glosses": ["AVANT", "TOI", "TRAIN", "PRENDRE", "QUESTION"]}
+{"text": "Vous avez fermé la porte ?", "glosses": ["AVANT", "VOUS", "PORTE", "FERMER", "QUESTION"]}
+{"text": "Le professeur nous donne beaucoup de devoirs.", "glosses": ["PROFESSEUR", "DEVOIR", "BEAUCOUP", "DONNER-À-NOUS"]}
+{"text": "Je filme le concert en direct.", "glosses": ["MOI", "CONCERT", "FILMER", "DIRECT"]}
+{"text": "J'ai perdu le match.", "glosses": ["AVANT", "MOI", "MATCH", "PERDRE"]}
+{"text": "Elle chantera au concert.", "glosses": ["BIENTÔT", "CONCERT", "LUI", "CHANTER"]}
+{"text": "Cinq chiens courent dans le parc.", "glosses": ["PARC", "CHIEN", "CINQ", "COURIR"]}
+{"text": "Ce week-end, je vais à la montagne.", "glosses": ["WEEK-END", "MONTAGNE", "MOI", "ALLER"]}
+{"text": "À l'université, elle étudie l'informatique.", "glosses": ["UNIVERSITÉ", "LUI", "INFORMATIQUE", "ÉTUDIER"]}
+{"text": "Pourquoi vous partez si tôt ?", "glosses": ["VOUS", "PARTIR", "TÔT", "POURQUOI"]}
+{"text": "Le serveur a planté.", "glosses": ["AVANT", "SERVEUR", "PLANTER"]}
+{"text": "Le modèle est prêt ?", "glosses": ["MODÈLE", "PRÊT", "QUESTION"]}
+{"text": "Maintenant, je dois travailler.", "glosses": ["MAINTENANT", "MOI", "TRAVAILLER", "DEVOIR"]}
+{"text": "Qui garde les enfants ce soir ?", "glosses": ["SOIR", "ENFANT", "GARDER", "QUI"]}
+{"text": "Dans mon bureau, il fait trop froid.", "glosses": ["BUREAU", "MOI", "FROID", "TROP"]}
+{"text": "Au cinéma, nous avons vu un film drôle.", "glosses": ["AVANT", "CINÉMA", "NOUS", "FILM", "DRÔLE", "VOIR"]}
+{"text": "Elle anime un live sur YouTube.", "glosses": ["YOUTUBE", "LUI", "DIRECT", "ANIMER"]}
+{"text": "Le dataset doit être nettoyé.", "glosses": ["DATASET", "NETTOYER", "DEVOIR"]}
+{"text": "Demain, je commence un nouveau travail.", "glosses": ["DEMAIN", "MOI", "TRAVAIL", "NOUVEAU", "COMMENCER"]}
+{"text": "Hier, j'ai lu un roman.", "glosses": ["HIER", "MOI", "ROMAN", "LIRE"]}
+{"text": "Comment tu vas au travail ?", "glosses": ["TRAVAIL", "TOI", "ALLER", "COMMENT"]}
+{"text": "Le Louvre ferme le mardi.", "glosses": ["MARDI", "LOUVRE", "FERMER"]}
+{"text": "Du coup, le train est en retard.", "glosses": ["TRAIN", "RETARD"]}
+{"text": "Que fais-tu ce soir ?", "glosses": ["SOIR", "TOI", "FAIRE", "QUOI"]}
+{"text": "L'année dernière, nous sommes allés en Grèce.", "glosses": ["ANNÉE-DERNIÈRE", "GRÈCE", "NOUS", "ALLER"]}
+{"text": "Le tokenizer découpe le texte.", "glosses": ["TOKENIZER", "TEXTE", "DÉCOUPER"]}
+{"text": "Le médecin lui explique le traitement.", "glosses": ["MÉDECIN", "TRAITEMENT", "EXPLIQUER-À-LUI"]}
+{"text": "Chez moi, nous parlons la LSF.", "glosses": ["CHEZ-MOI", "NOUS", "LSF", "PARLER"]}
+{"text": "Vous avez compris l'exercice ?", "glosses": ["AVANT", "VOUS", "EXERCICE", "COMPRENDRE", "QUESTION"]}
+{"text": "Qui a écrit ce livre ?", "glosses": ["AVANT", "LIVRE", "ÉCRIRE", "QUI"]}
+{"text": "L'entraînement prend plusieurs heures.", "glosses": ["ENTRAÎNEMENT", "HEURE", "PLUSIEURS", "PRENDRE"]}
+{"text": "Il est tard.", "glosses": ["TARD"]}
+{"text": "Où est-ce qu'on se retrouve ?", "glosses": ["NOUS", "RETROUVER", "OÙ"]}
+{"text": "Vous ne travaillez pas lundi ?", "glosses": ["LUNDI", "VOUS", "TRAVAILLER", "NON", "QUESTION"]}
+{"text": "Alors, on commence ?", "glosses": ["NOUS", "COMMENCER", "QUESTION"]}
+{"text": "Hier, nous avons visité le musée.", "glosses": ["HIER", "NOUS", "MUSÉE", "VISITER"]}
+{"text": "Tu ne manges rien ?", "glosses": ["TOI", "MANGER", "RIEN", "QUESTION"]}
+{"text": "Donc, nous sommes d'accord.", "glosses": ["NOUS", "D'ACCORD"]}
+{"text": "Nous sommes arrivés à Lyon.", "glosses": ["AVANT", "LYON", "NOUS", "ARRIVER"]}
+{"text": "Je te dis la vérité.", "glosses": ["MOI", "VÉRITÉ", "DIRE-À-TOI"]}
+{"text": "Demain, il fera froid.", "glosses": ["DEMAIN", "FROID"]}
+{"text": "Comment marche le fine tuning ?", "glosses": ["FINE-TUNING", "MARCHER", "COMMENT"]}
+{"text": "Elle n'a jamais vu la mer.", "glosses": ["AVANT", "LUI", "MER", "VOIR", "JAMAIS"]}
+{"text": "Elle ne parle jamais de son travail.", "glosses": ["LUI", "TRAVAIL", "LUI", "PARLER", "JAMAIS"]}
+{"text": "Ils habitent ici ?", "glosses": ["ICI", "EUX", "HABITER", "QUESTION"]}
+{"text": "Tu ne fais pas attention.", "glosses": ["TOI", "ATTENTION", "FAIRE", "NON"]}
+{"text": "Pour finir, je vous remercie tous.", "glosses": ["ENFIN", "MOI", "REMERCIER-À-VOUS", "TOUT"]}
+{"text": "À Lyon, mon frère ouvre un magasin.", "glosses": ["LYON", "FRÈRE", "MOI", "MAGASIN", "OUVRIR"]}
+{"text": "Le modèle peut détecter les erreurs.", "glosses": ["MODÈLE", "ERREUR", "DÉTECTER", "POUVOIR"]}
+{"text": "Dans deux heures, le cours commence.", "glosses": ["HEURE", "DEUX", "COURS", "COMMENCER"]}
+{"text": "Je vais appeler le médecin.", "glosses": ["BIENTÔT", "MOI", "MÉDECIN", "APPELER"]}
+{"text": "Comment s'appelle ton chien ?", "glosses": ["CHIEN", "TOI", "APPELER", "COMMENT"]}
+{"text": "Ils ne viennent pas à la fête.", "glosses": ["FÊTE", "EUX", "VENIR", "NON"]}
+{"text": "À l'école, les élèves apprennent l'anglais.", "glosses": ["ÉCOLE", "ÉLÈVE", "ANGLAIS", "APPRENDRE"]}
+{"text": "Où se trouve la bibliothèque ?", "glosses": ["BIBLIOTHÈQUE", "OÙ"]}
+{"text": "Les vieilles maisons sont belles.", "glosses": ["MAISON", "VIEUX", "BEAU"]}
+{"text": "Tu n'as rien oublié ?", "glosses": ["AVANT", "TOI", "OUBLIER", "RIEN", "QUESTION"]}
+{"text": "J'ai réparé le vélo.", "glosses": ["AVANT", "MOI", "VÉLO", "RÉPARER"]}
+{"text": "Le soir, elle lit un livre.", "glosses": ["SOIR", "LUI", "LIVRE", "LIRE"]}
+{"text": "Où travaille ton père ?", "glosses": ["PÈRE", "TOI", "TRAVAILLER", "OÙ"]}
+{"text": "Nous visitons Bordeaux en mai.", "glosses": ["MAI", "NOUS", "BORDEAUX", "VISITER"]}
+{"text": "En conclusion, le projet est un succès.", "glosses": ["ENFIN", "PROJET", "SUCCÈS"]}
+{"text": "Le magasin ouvrira.", "glosses": ["BIENTÔT", "MAGASIN", "OUVRIR"]}
+{"text": "Le dataset est trop bruité.", "glosses": ["DATASET", "BRUITÉ", "TROP"]}
+{"text": "Elle travaille dans une banque.", "glosses": ["BANQUE", "LUI", "TRAVAILLER"]}
+{"text": "Tu me donnes ton adresse ?", "glosses": ["TOI", "ADRESSE", "TOI", "DONNER-À-MOI", "QUESTION"]}
+{"text": "Mon grand-père raconte ses souvenirs.", "glosses": ["GRAND-PÈRE", "MOI", "SOUVENIR", "LUI", "RACONTER"]}
+{"text": "Son équipe a gagné.", "glosses": ["AVANT", "ÉQUIPE", "LUI", "GAGNER"]}
+{"text": "Mon frère est médecin.", "glosses": ["FRÈRE", "MOI", "MÉDECIN"]}
+{"text": "Ils vont construire une école.", "glosses": ["BIENTÔT", "EUX", "ÉCOLE", "CONSTRUIRE"]}
+{"text": "Ce soir, tu cuisines ?", "glosses": ["SOIR", "TOI", "CUISINER", "QUESTION"]}
+{"text": "Mon modèle prédit mal.", "glosses": ["MODÈLE", "MOI", "PRÉDIRE", "MAL"]}
+{"text": "À Paris, il y a beaucoup de touristes.", "glosses": ["PARIS", "TOURISTE", "BEAUCOUP"]}
+{"text": "J'ai écrit une lettre à ma grand-mère.", "glosses": ["AVANT", "MOI", "GRAND-MÈRE", "MOI", "LETTRE", "ÉCRIRE"]}
+{"text": "Le dataset est public ?", "glosses": ["DATASET", "PUBLIC", "QUESTION"]}
+{"text": "Ils ont une grande voiture rouge.", "glosses": ["EUX", "VOITURE", "GRAND", "ROUGE"]}
+{"text": "Nous partons demain ?", "glosses": ["DEMAIN", "NOUS", "PARTIR", "QUESTION"]}
+{"text": "Le GPU accélère l'entraînement.", "glosses": ["GPU", "ENTRAÎNEMENT", "ACCÉLÉRER"]}
+{"text": "Marie travaille chez Airbus.", "glosses": ["AIRBUS", "MARIE", "TRAVAILLER"]}
+{"text": "Au laboratoire, nous entraînons les modèles.", "glosses": ["LABORATOIRE", "NOUS", "MODÈLE", "ENTRAÎNER"]}
+{"text": "Ils peuvent rester ici.", "glosses": ["ICI", "EUX", "RESTER", "POUVOIR"]}
+{"text": "Vous avez lu l'article ?", "glosses": ["AVANT", "VOUS", "ARTICLE", "LIRE", "QUESTION"]}
+{"text": "Le fine tuning prend vingt minutes.", "glosses": ["FINE-TUNING", "MINUTE", "VINGT", "PRENDRE"]}
+{"text": "Ton chien aboie la nuit.", "glosses": ["NUIT", "CHIEN", "TOI", "ABOYER"]}
+{"text": "Elle porte une robe verte.", "glosses": ["LUI", "ROBE", "VERT", "PORTER"]}
+{"text": "Je t'appelle demain matin.", "glosses": ["DEMAIN", "MATIN", "MOI", "APPELER-À-TOI"]}
+{"text": "Je vais vous montrer une démo.", "glosses": ["BIENTÔT", "MOI", "DÉMO", "MONTRER-À-VOUS"]}
+{"text": "Où travailles-tu ?", "glosses": ["TOI", "TRAVAILLER", "OÙ"]}
+{"text": "Les épinards, je déteste ça.", "glosses": ["ÉPINARD", "MOI", "AIMER", "NON"]}
+{"text": "Dans deux jours, mon cousin arrive.", "glosses": ["JOUR", "DEUX", "COUSIN", "MOI", "ARRIVER"]}
+{"text": "Pour terminer, voici mon dernier exemple.", "glosses": ["ENFIN", "EXEMPLE", "MOI", "DERNIER"]}
+{"text": "Elle habite à Lyon ?", "glosses": ["LYON", "LUI", "HABITER", "QUESTION"]}
+{"text": "Elle doit appeler son patron.", "glosses": ["LUI", "PATRON", "LUI", "APPELER", "DEVOIR"]}
+{"text": "Est-ce qu'il y a du café ?", "glosses": ["CAFÉ", "QUESTION"]}
+{"text": "Nous avons quatre enfants.", "glosses": ["NOUS", "ENFANT", "QUATRE"]}
+{"text": "Je n'aime pas les épinards.", "glosses": ["MOI", "ÉPINARD", "AIMER", "NON"]}
+{"text": "Il ne travaille pas aujourd'hui.", "glosses": ["AUJOURD'HUI", "LUI", "TRAVAILLER", "NON"]}
+{"text": "Ils mangent dans le jardin.", "glosses": ["JARDIN", "EUX", "MANGER"]}
+{"text": "Nous habitons en Bretagne.", "glosses": ["BRETAGNE", "NOUS", "HABITER"]}
+{"text": "Elle a les yeux bleus.", "glosses": ["LUI", "YEUX", "BLEU"]}
+{"text": "Le modèle apprend sur un grand dataset.", "glosses": ["MODÈLE", "DATASET", "GRAND", "APPRENDRE"]}
+{"text": "Ce livre, je le trouve génial.", "glosses": ["LIVRE", "MOI", "GÉNIAL", "TROUVER"]}
+{"text": "Hier soir, elle a fêté son anniversaire.", "glosses": ["HIER", "SOIR", "LUI", "ANNIVERSAIRE", "LUI", "FÊTER"]}
+{"text": "Notre application traduit en direct.", "glosses": ["APPLICATION", "NOUS", "TRADUIRE", "DIRECT"]}
+{"text": "Papa cuisine très bien.", "glosses": ["PAPA", "CUISINER", "BIEN", "TRÈS"]}
+{"text": "Je ne peux pas dormir.", "glosses": ["MOI", "DORMIR", "POUVOIR", "NON"]}
+{"text": "Nous n'avons pas de voiture.", "glosses": ["VOITURE", "NOUS", "NON"]}
+{"text": "Le sport, elle en fait souvent.", "glosses": ["SPORT", "LUI", "FAIRE", "SOUVENT"]}
+{"text": "Mistral publie un nouveau modèle.", "glosses": ["MISTRAL", "MODÈLE", "NOUVEAU", "PUBLIER"]}
+{"text": "Mon père a construit cette maison.", "glosses": ["AVANT", "PÈRE", "MOI", "MAISON", "CONSTRUIRE"]}
+{"text": "Nous cherchons un appartement calme.", "glosses": ["NOUS", "APPARTEMENT", "CALME", "CHERCHER"]}
+{"text": "Tu as faim ?", "glosses": ["TOI", "FAIM", "QUESTION"]}
+{"text": "Le journal passe en direct à vingt heures.", "glosses": ["HEURE", "VINGT", "JOURNAL", "PASSER", "DIRECT"]}
+{"text": "Elle vous attend à l'entrée.", "glosses": ["ENTRÉE", "LUI", "VOUS", "ATTENDRE"]}
+{"text": "Elle ne veut pas répondre.", "glosses": ["LUI", "RÉPONDRE", "VOULOIR", "NON"]}
+{"text": "Pourquoi tu es fatigué ?", "glosses": ["TOI", "FATIGUÉ", "POURQUOI"]}
+{"text": "Nous entraînons un réseau de neurones.", "glosses": ["NOUS", "RÉSEAU", "NEURONE", "ENTRAÎNER"]}
+{"text": "Nous avons publié le dataset sur Hugging Face.", "glosses": ["AVANT", "HUGGING-FACE", "NOUS", "DATASET", "PUBLIER"]}
+{"text": "Ollama sert le modèle en local.", "glosses": ["OLLAMA", "MODÈLE", "SERVIR", "LOCAL"]}
+{"text": "Vous connaissez ce restaurant ?", "glosses": ["VOUS", "RESTAURANT", "CONNAÎTRE", "QUESTION"]}
+{"text": "C'est mon ordinateur.", "glosses": ["ORDINATEUR", "MOI"]}
+{"text": "Ils viendront en voiture.", "glosses": ["BIENTÔT", "EUX", "VOITURE", "VENIR"]}
+{"text": "Bientôt, les vacances commencent.", "glosses": ["BIENTÔT", "VACANCES", "COMMENCER"]}
+{"text": "Je vais à la piscine.", "glosses": ["PISCINE", "MOI", "ALLER"]}
+{"text": "Le modèle Qwen apprend vite.", "glosses": ["MODÈLE", "QWEN", "APPRENDRE", "VITE"]}
+{"text": "Pour conclure, merci de votre attention.", "glosses": ["ENFIN", "ATTENTION", "VOUS", "MERCI"]}
+{"text": "Vous voulez du thé ?", "glosses": ["VOUS", "THÉ", "VOULOIR", "QUESTION"]}
+{"text": "Le dataset de validation est séparé.", "glosses": ["DATASET", "VALIDATION", "SÉPARÉ"]}
+{"text": "Ils ont mangé au restaurant.", "glosses": ["AVANT", "RESTAURANT", "EUX", "MANGER"]}
+{"text": "Combien coûte le billet ?", "glosses": ["BILLET", "COÛTER", "COMBIEN"]}
+{"text": "Ses parents habitent à Lille.", "glosses": ["LILLE", "PARENT", "LUI", "HABITER"]}
+{"text": "Ils ont vendu leur maison.", "glosses": ["AVANT", "EUX", "MAISON", "EUX", "VENDRE"]}
+{"text": "Tu peux fermer la fenêtre ?", "glosses": ["TOI", "FENÊTRE", "FERMER", "POUVOIR", "QUESTION"]}
+{"text": "Nous vous remercions pour votre aide.", "glosses": ["NOUS", "AIDE", "VOUS", "REMERCIER-À-VOUS"]}
+{"text": "Elle me téléphone tous les soirs.", "glosses": ["SOIR", "LUI", "TÉLÉPHONER-À-MOI"]}
+{"text": "Aujourd'hui, le modèle tourne sur le serveur.", "glosses": ["AUJOURD'HUI", "SERVEUR", "MODÈLE", "TOURNER"]}
+{"text": "Que penses-tu de ce projet ?", "glosses": ["TOI", "PROJET", "PENSER", "QUOI"]}
+{"text": "Hier, tu as appelé ta mère ?", "glosses": ["HIER", "TOI", "MÈRE", "TOI", "APPELER", "QUESTION"]}
+{"text": "La transcription fonctionne en direct.", "glosses": ["TRANSCRIPTION", "FONCTIONNER", "DIRECT"]}
+{"text": "Dix étudiants ont réussi.", "glosses": ["AVANT", "ÉTUDIANT", "DIX", "RÉUSSIR"]}
+{"text": "Nous utilisons PyTorch pour l'entraînement.", "glosses": ["NOUS", "PYTORCH", "ENTRAÎNEMENT", "UTILISER"]}
+{"text": "Je fais du sport le week-end.", "glosses": ["WEEK-END", "MOI", "SPORT", "FAIRE"]}
+{"text": "Ce soir, je reste à la maison.", "glosses": ["SOIR", "MAISON", "MOI", "RESTER"]}
+{"text": "Il est déjà arrivé ?", "glosses": ["LUI", "ARRIVER", "DÉJÀ", "QUESTION"]}
+{"text": "Comment vous allez à Paris ?", "glosses": ["PARIS", "VOUS", "ALLER", "COMMENT"]}
+{"text": "Le random forest donne de bons résultats.", "glosses": ["RANDOM-FOREST", "RÉSULTAT", "BON", "DONNER"]}
+{"text": "Vous allez recevoir un email.", "glosses": ["BIENTÔT", "VOUS", "EMAIL", "RECEVOIR"]}
+{"text": "Pour finir, je vous montre une démo.", "glosses": ["ENFIN", "MOI", "DÉMO", "MONTRER-À-VOUS"]}
+{"text": "Ici, la neige ne tombe jamais.", "glosses": ["ICI", "NEIGE", "TOMBER", "JAMAIS"]}
+{"text": "Le machine learning a besoin de données propres.", "glosses": ["MACHINE-LEARNING", "DONNÉE", "PROPRE", "BESOIN"]}
+{"text": "Nous ne partons pas en voyage.", "glosses": ["NOUS", "VOYAGE", "PARTIR", "NON"]}
+{"text": "Ils sont contents ?", "glosses": ["EUX", "CONTENT", "QUESTION"]}
+{"text": "Je n'ai pas compris la question.", "glosses": ["AVANT", "MOI", "QUESTION", "COMPRENDRE", "NON"]}
+{"text": "Pour conclure, nous devons agir vite.", "glosses": ["ENFIN", "NOUS", "AGIR", "DEVOIR", "VITE"]}
+{"text": "Il nous a envoyé le dataset hier.", "glosses": ["HIER", "LUI", "DATASET", "ENVOYER-À-NOUS"]}
+{"text": "Ta présentation commence quand ?", "glosses": ["PRÉSENTATION", "TOI", "COMMENCER", "QUAND"]}
+{"text": "Quand finit le cours ?", "glosses": ["COURS", "FINIR", "QUAND"]}
+{"text": "Elle est contente de son travail.", "glosses": ["LUI", "TRAVAIL", "LUI", "CONTENT"]}
+{"text": "Vous devez signer ici.", "glosses": ["ICI", "VOUS", "SIGNER", "DEVOIR"]}
+{"text": "Le dataset contient des vidéos annotées.", "glosses": ["DATASET", "VIDÉO", "ANNOTÉ", "CONTENIR"]}
+{"text": "J'ai annoté deux cents phrases.", "glosses": ["AVANT", "MOI", "PHRASE", "DEUX-CENTS", "ANNOTER"]}
+{"text": "Combien de données il faut ?", "glosses": ["DONNÉE", "FALLOIR", "COMBIEN"]}
+{"text": "Je veux apprendre le piano.", "glosses": ["MOI", "PIANO", "APPRENDRE", "VOULOIR"]}
+{"text": "Le dataset contient mille exemples.", "glosses": ["DATASET", "EXEMPLE", "MILLE", "CONTENIR"]}
+{"text": "Comment ça marche ?", "glosses": ["MARCHER", "COMMENT"]}
+{"text": "Donc, nous partons demain.", "glosses": ["DEMAIN", "NOUS", "PARTIR"]}
+{"text": "Ta voiture est sale.", "glosses": ["VOITURE", "TOI", "SALE"]}
+{"text": "Le learning rate est trop élevé.", "glosses": ["LEARNING-RATE", "ÉLEVÉ", "TROP"]}
+{"text": "Il y a un problème.", "glosses": ["PROBLÈME"]}
+{"text": "Je vais vous montrer les performances du système.", "glosses": ["BIENTÔT", "MOI", "PERFORMANCE", "SYSTÈME", "MONTRER-À-VOUS"]}
+{"text": "Ton idée, je la trouve bonne.", "glosses": ["IDÉE", "TOI", "MOI", "BON", "TROUVER"]}
+{"text": "Qui t'a appris à nager ?", "glosses": ["AVANT", "NAGER", "APPRENDRE-À-TOI", "QUI"]}
+{"text": "Du coup, j'ai changé d'avis.", "glosses": ["AVANT", "MOI", "AVIS", "CHANGER"]}
+{"text": "Quand ouvre la piscine ?", "glosses": ["PISCINE", "OUVRIR", "QUAND"]}
+{"text": "À la maison, nous avons un grand jardin.", "glosses": ["MAISON", "NOUS", "JARDIN", "GRAND"]}
+{"text": "Je vais préparer le dîner.", "glosses": ["BIENTÔT", "MOI", "DÎNER", "PRÉPARER"]}
+{"text": "Le matin, je cours dans le parc.", "glosses": ["MATIN", "PARC", "MOI", "COURIR"]}
+{"text": "Pourquoi tu n'as pas mangé ?", "glosses": ["AVANT", "TOI", "MANGER", "NON", "POURQUOI"]}
+{"text": "Tu ranges ta chambre.", "glosses": ["TOI", "CHAMBRE", "TOI", "RANGER"]}
+{"text": "Du coup, je suis parti plus tôt.", "glosses": ["AVANT", "MOI", "PARTIR", "TÔT"]}
+{"text": "Tu as aimé le film ?", "glosses": ["AVANT", "TOI", "FILM", "AIMER", "QUESTION"]}
+{"text": "Notre professeur est sympa.", "glosses": ["PROFESSEUR", "NOUS", "SYMPA"]}
+{"text": "À la montagne, il neige souvent.", "glosses": ["MONTAGNE", "NEIGER", "SOUVENT"]}
+{"text": "Je vais te rendre ton livre.", "glosses": ["BIENTÔT", "MOI", "LIVRE", "TOI", "RENDRE-À-TOI"]}
+{"text": "Je t'aide à porter les sacs.", "glosses": ["MOI", "SAC", "PORTER", "AIDER-À-TOI"]}
+{"text": "Tu connais mon cousin ?", "glosses": ["TOI", "COUSIN", "MOI", "CONNAÎTRE", "QUESTION"]}
+{"text": "Dans la cuisine, maman prépare le dîner.", "glosses": ["CUISINE", "MAMAN", "DÎNER", "PRÉPARER"]}
+{"text": "Les enfants regardent la télévision.", "glosses": ["ENFANT", "TÉLÉVISION", "REGARDER"]}
+{"text": "Le modèle utilise trois couches.", "glosses": ["MODÈLE", "COUCHE", "TROIS", "UTILISER"]}
+{"text": "Combien d'enfants as-tu ?", "glosses": ["TOI", "ENFANT", "COMBIEN"]}
+{"text": "La LSF, je l'adore.", "glosses": ["LSF", "MOI", "AIMER", "BEAUCOUP"]}
+{"text": "Je te remercie pour le cadeau.", "glosses": ["MOI", "CADEAU", "REMERCIER-À-TOI"]}
+{"text": "Tu as reçu mon message ?", "glosses": ["AVANT", "TOI", "MESSAGE", "MOI", "RECEVOIR", "QUESTION"]}
+{"text": "Tu passeras ton examen.", "glosses": ["BIENTÔT", "TOI", "EXAMEN", "TOI", "PASSER"]}
+{"text": "Nous pouvons commencer l'entraînement.", "glosses": ["NOUS", "ENTRAÎNEMENT", "COMMENCER", "POUVOIR"]}
+{"text": "Où tu habites maintenant ?", "glosses": ["MAINTENANT", "TOI", "HABITER", "OÙ"]}
+{"text": "Je ne bois jamais d'alcool.", "glosses": ["MOI", "ALCOOL", "BOIRE", "JAMAIS"]}
+{"text": "À Toulouse, il fait chaud.", "glosses": ["TOULOUSE", "CHAUD"]}
+{"text": "Je lis un livre intéressant.", "glosses": ["MOI", "LIVRE", "INTÉRESSANT", "LIRE"]}
+{"text": "Je vais faire un live demain.", "glosses": ["DEMAIN", "MOI", "DIRECT", "FAIRE"]}
+{"text": "Les grands modèles coûtent cher.", "glosses": ["MODÈLE", "GRAND", "COÛTER", "CHER"]}
+{"text": "Pourquoi tu pleures ?", "glosses": ["TOI", "PLEURER", "POURQUOI"]}
+{"text": "Quand commence le film ?", "glosses": ["FILM", "COMMENCER", "QUAND"]}
+{"text": "Leurs voisins font du bruit.", "glosses": ["VOISIN", "EUX", "BRUIT", "FAIRE"]}
+{"text": "Je vous envoie le lien du live.", "glosses": ["MOI", "LIEN", "DIRECT", "ENVOYER-À-VOUS"]}
+{"text": "Mardi prochain, je passe un entretien.", "glosses": ["MARDI-PROCHAIN", "MOI", "ENTRETIEN", "PASSER"]}
+{"text": "Elle a gagné beaucoup d'argent.", "glosses": ["AVANT", "LUI", "ARGENT", "BEAUCOUP", "GAGNER"]}
+{"text": "Tu peux parler plus fort ?", "glosses": ["TOI", "PARLER", "POUVOIR", "FORT", "PLUS", "QUESTION"]}
+{"text": "J'adore ton idée.", "glosses": ["MOI", "IDÉE", "TOI", "AIMER", "BEAUCOUP"]}
+{"text": "Nous t'envoyons les photos ce soir.", "glosses": ["SOIR", "NOUS", "PHOTO", "ENVOYER-À-TOI"]}
+{"text": "Le modèle ne converge pas.", "glosses": ["MODÈLE", "CONVERGER", "NON"]}
+{"text": "Vous voulez commander ?", "glosses": ["VOUS", "COMMANDER", "VOULOIR", "QUESTION"]}
+{"text": "Où travaille ta sœur ?", "glosses": ["SŒUR", "TOI", "TRAVAILLER", "OÙ"]}
+{"text": "Ils sont partis tôt.", "glosses": ["AVANT", "EUX", "PARTIR", "TÔT"]}
+{"text": "Il fait beau aujourd'hui ?", "glosses": ["AUJOURD'HUI", "BEAU", "QUESTION"]}
+{"text": "Je ne veux pas de dessert.", "glosses": ["MOI", "DESSERT", "VOULOIR", "NON"]}
+{"text": "Je finirai le dataset.", "glosses": ["BIENTÔT", "MOI", "DATASET", "FINIR"]}
+{"text": "Pourquoi la vidéo est floue ?", "glosses": ["VIDÉO", "FLOU", "POURQUOI"]}
+{"text": "Dans le salon, le chat dort.", "glosses": ["SALON", "CHAT", "DORMIR"]}
+{"text": "Vous avez des enfants ?", "glosses": ["VOUS", "ENFANT", "QUESTION"]}
+{"text": "Les réseaux profonds apprennent lentement.", "glosses": ["RÉSEAU", "PROFOND", "APPRENDRE", "LENTEMENT"]}
+{"text": "Nous achetons du pain à la boulangerie.", "glosses": ["BOULANGERIE", "NOUS", "PAIN", "ACHETER"]}
+{"text": "Ma voisine a un petit chat noir.", "glosses": ["VOISINE", "MOI", "CHAT", "PETIT", "NOIR"]}
+{"text": "On veut manger dehors.", "glosses": ["DEHORS", "NOUS", "MANGER", "VOULOIR"]}
+{"text": "Pour conclure, je réponds à une dernière question.", "glosses": ["ENFIN", "MOI", "QUESTION", "DERNIER", "RÉPONDRE"]}
+{"text": "Ce gâteau est délicieux.", "glosses": ["GÂTEAU", "DÉLICIEUX"]}
+{"text": "Maintenant, le dataset contient quatre cents phrases.", "glosses": ["MAINTENANT", "DATASET", "PHRASE", "QUATRE-CENTS", "CONTENIR"]}
+{"text": "Elle t'a donné la clé ?", "glosses": ["AVANT", "LUI", "CLÉ", "DONNER-À-TOI", "QUESTION"]}
+{"text": "Alors, tu viens ?", "glosses": ["TOI", "VENIR", "QUESTION"]}
+{"text": "Tu ne dois pas oublier.", "glosses": ["TOI", "OUBLIER", "DEVOIR", "NON"]}
+{"text": "Pourquoi le train est en retard ?", "glosses": ["TRAIN", "RETARD", "POURQUOI"]}
+{"text": "La validation loss augmente.", "glosses": ["VALIDATION-LOSS", "AUGMENTER"]}
+{"text": "Mon frère travaille à Bordeaux.", "glosses": ["BORDEAUX", "FRÈRE", "MOI", "TRAVAILLER"]}
+{"text": "Pourquoi le modèle se trompe ?", "glosses": ["MODÈLE", "TROMPER", "POURQUOI"]}
+{"text": "En conclusion, la LSF est une vraie langue.", "glosses": ["ENFIN", "LSF", "LANGUE", "VRAI"]}
+{"text": "Aujourd'hui, je travaille à la maison.", "glosses": ["AUJOURD'HUI", "MAISON", "MOI", "TRAVAILLER"]}
+{"text": "Je lui ai demandé son avis.", "glosses": ["AVANT", "MOI", "AVIS", "LUI", "DEMANDER-À-LUI"]}
+{"text": "Mon fils a perdu sa dent.", "glosses": ["AVANT", "FILS", "MOI", "DENT", "LUI", "PERDRE"]}
+{"text": "Nous sommes en retard ?", "glosses": ["NOUS", "RETARD", "QUESTION"]}
+{"text": "Le train va arriver.", "glosses": ["BIENTÔT", "TRAIN", "ARRIVER"]}
+{"text": "Où est-ce que tu as acheté ce pull ?", "glosses": ["AVANT", "TOI", "PULL", "ACHETER", "OÙ"]}
+{"text": "Ce modèle, je le connais bien.", "glosses": ["MODÈLE", "MOI", "CONNAÎTRE", "BIEN"]}
+{"text": "Thomas apprend la LSF.", "glosses": ["THOMAS", "LSF", "APPRENDRE"]}
+{"text": "Nous avons regardé le défilé en direct.", "glosses": ["AVANT", "NOUS", "DÉFILÉ", "REGARDER", "DIRECT"]}
+{"text": "Nous allons entraîner un plus gros modèle.", "glosses": ["BIENTÔT", "NOUS", "MODÈLE", "GROS", "PLUS", "ENTRAÎNER"]}
+{"text": "Maintenant, tu peux parler.", "glosses": ["MAINTENANT", "TOI", "PARLER", "POUVOIR"]}
+{"text": "Le serveur nous apporte le menu.", "glosses": ["SERVEUR", "MENU", "APPORTER-À-NOUS"]}
+{"text": "Tu aimes le chocolat ?", "glosses": ["TOI", "CHOCOLAT", "AIMER", "QUESTION"]}
+{"text": "Le modèle a appris les règles.", "glosses": ["AVANT", "MODÈLE", "RÈGLE", "APPRENDRE"]}
+{"text": "Le prompt contient seize exemples.", "glosses": ["PROMPT", "EXEMPLE", "SEIZE", "CONTENIR"]}
+{"text": "Tu es fatigué ?", "glosses": ["TOI", "FATIGUÉ", "QUESTION"]}
