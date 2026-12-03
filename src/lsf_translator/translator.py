@@ -175,6 +175,8 @@ class LSFTranslator:
             glosses=glosses,
             language=sentence.language,
             timestamp=sentence.timestamp,
+            start=sentence.start,
+            end=sentence.end,
         )
 
     @staticmethod

@@ -26,6 +26,10 @@ class TranscriptEvent:
     text: str
     language: str | None = None
     timestamp: float = field(default_factory=time.time)
+    # Position dans le média (s depuis le début de l'audio) : début du premier mot
+    # et fin du dernier. None si la source ne les fournit pas.
+    start: float | None = None
+    end: float | None = None
 
 
 # Alias lisible : la sortie du composant de transcription est une « phrase ».
@@ -40,6 +44,9 @@ class GlossEvent:
     glosses: list[str]
     language: str | None = None
     timestamp: float = field(default_factory=time.time)
+    # Position de la phrase source dans le média (cf. TranscriptEvent).
+    start: float | None = None
+    end: float | None = None
 
 
 __all__ = ["TranscriptEvent", "GlossEvent", "Sentence"]

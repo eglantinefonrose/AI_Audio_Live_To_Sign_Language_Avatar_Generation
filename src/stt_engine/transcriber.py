@@ -68,11 +68,21 @@ class Transcriber:
         stop = should_stop or self._stop.is_set
         max_words = self._config.max_sentence_words
 
-        def handle(text: str) -> None:
+        def handle(text: str, word_times: list[float], end: float) -> None:
             # Un « pavé » de la VAD peut contenir plusieurs phrases : on le
             # recoupe en segments courts, chacun émis comme un TranscriptEvent.
+            # Les segments sont des suites de mots consécutives : le k-ième mot
+            # du texte donne l'instant de début du segment qui commence par lui.
+            k = 0
             for segment in split_into_segments(text, max_words=max_words):
-                on_sentence(TranscriptEvent(text=segment, language=language))
+                n = len(segment.split())
+                times = word_times[k:k + n]
+                on_sentence(TranscriptEvent(
+                    text=segment, language=language,
+                    start=times[0] if times else None,
+                    end=word_times[k + n] if k + n < len(word_times) else end,
+                ))
+                k += n
 
         self._engine.run(
             source.frames(),
