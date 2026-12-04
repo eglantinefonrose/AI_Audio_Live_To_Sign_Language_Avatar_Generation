@@ -1,0 +1,53 @@
+{
+  "manifest_version": 3,
+  "name": "Avatar LSFB pour arte.tv",
+  "version": "0.1.0",
+  "description": "Affiche un avatar qui signe en LSFB, en bas à droite des vidéos arte.tv (préparé par le serveur local du projet).",
+  "permissions": [],
+  "host_permissions": [
+    "http://127.0.0.1:8765/*",
+    "https://www.arte.tv/*"
+  ],
+  "action": {
+    "default_title": "Avatar LSFB : autoriser l'accès à arte.tv et au serveur local"
+  },
+  "background": {
+    "service_worker": "background.js",
+    "scripts": [
+      "background.js"
+    ]
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.arte.tv/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "css": [
+        "content.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "player.html"
+      ],
+      "matches": [
+        "https://www.arte.tv/*"
+      ]
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "avatar-lsfb@live-langage-sign-generator",
+      "strict_min_version": "121.0"
+    }
+  }
+}

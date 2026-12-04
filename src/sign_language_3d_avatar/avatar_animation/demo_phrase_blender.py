@@ -25,7 +25,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import avatar_rig  # noqa: E402
 from sequence import DICT, assemble, load_index  # noqa: E402
 
-def add_subtitles(timeline, missing_only: bool = False) -> None:
+def add_subtitles(timeline, missing_only: bool = False, font_size: int = 44) -> None:
     """Glose en cours incrustée en haut à gauche de chaque image (tampon de rendu Blender,
     toujours au premier plan), mise à jour à chaque image par un gestionnaire d'événement.
     `missing_only` : seulement les mots sans signe (sinon, rien ne les montrerait)."""
@@ -42,7 +42,7 @@ def add_subtitles(timeline, missing_only: bool = False) -> None:
     for field in ("date", "time", "render_time", "frame", "frame_range", "memory", "hostname",
                   "camera", "lens", "scene", "marker", "filename", "sequencer_strip"):
         setattr(r, f"use_stamp_{field}", False)
-    r.use_stamp_note, r.stamp_font_size = True, 44
+    r.use_stamp_note, r.stamp_font_size = True, font_size
     r.stamp_foreground, r.stamp_background = (1, 1, 1, 1), (0.1, 0.1, 0.12, 0.85)
 
     def update(scene, *_):                      # rien à écrire : pas de bandeau vide
@@ -74,13 +74,20 @@ def render(glosses: list[str], sortie: Path, avatar: str | None = None, angle: f
            subtitles: bool = True) -> None:
     """Rend la phrase `glosses` en .mp4 (`sortie`) ; scène remise à zéro à chaque appel.
     `gros_plan` : caméra qui suit la main droite (forme de la main lisible)."""
-    bpy.ops.wm.read_factory_settings(use_empty=True)
-    bpy.app.handlers.frame_change_pre.clear()          # sous-titres d'un rendu précédent
     index = index or load_index()
     joints, timeline = assemble(glosses, index)
     for start, end, gloss, kind, detail, _ in timeline:
         print(f"[démo] {start / index['fps']:5.2f} s  {gloss:16s} {detail}")
+    render_joints(joints, timeline, sortie, avatar, angle, index["fps"], gros_plan, sleeveless,
+                  subtitles)
 
+
+def render_joints(joints: dict, timeline: list, sortie: Path, avatar: str | None = None,
+                  angle: float = 25.0, fps: int = 50, gros_plan: bool = False,
+                  sleeveless: bool = False, subtitles: bool = True, resolution: int = 720) -> None:
+    """Rend des articulations déjà assemblées (`sequence.assemble*`) en .mp4 à 25 images/s."""
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    bpy.app.handlers.frame_change_pre.clear()          # sous-titres d'un rendu précédent
     if avatar:
         arm, mapping, version = avatar_rig.load_vrm(Path(avatar).expanduser().resolve(), sleeveless)
     else:
@@ -91,11 +98,11 @@ def render(glosses: list[str], sortie: Path, avatar: str | None = None, angle: f
 
     scene, step = bpy.context.scene, 2                # 50 im/s -> 25 im/s rendues
     scene.frame_start, scene.frame_end, scene.frame_step = 1, n, step
-    scene.render.fps = index["fps"] // step
+    scene.render.fps = fps // step
     scene.render.engine = "BLENDER_WORKBENCH"
     scene.display.shading.light = "STUDIO"
     scene.display.shading.color_type = "TEXTURE" if avatar else "MATERIAL"
-    scene.render.resolution_x, scene.render.resolution_y = 720, 720
+    scene.render.resolution_x = scene.render.resolution_y = resolution
     world = bpy.data.worlds.new("fond")
     world.color = (0.93, 0.93, 0.93)
     scene.world = world
@@ -111,7 +118,7 @@ def render(glosses: list[str], sortie: Path, avatar: str | None = None, angle: f
         follow = cam.constraints.new("COPY_LOCATION")     # x, z : bout de la paume ; y : recul fixe
         follow.target, follow.subtarget, follow.head_tail = arm, hand.name, 1.0
         follow.use_y, follow.use_offset = False, True
-    add_subtitles(timeline, missing_only=not subtitles)
+    add_subtitles(timeline, missing_only=not subtitles, font_size=round(44 * resolution / 720))
 
     out = Path(sortie).expanduser().resolve()
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -122,7 +129,7 @@ def render(glosses: list[str], sortie: Path, avatar: str | None = None, angle: f
     scene.render.ffmpeg.format, scene.render.ffmpeg.codec = "MPEG4", "H264"
     scene.render.filepath = str(out)
     bpy.ops.render.render(animation=True)
-    print(f"[démo] vidéo : {out} ({n / index['fps']:.1f} s)")
+    print(f"[démo] vidéo : {out} ({n / fps:.1f} s)")
 
 
 if __name__ == "__main__":
