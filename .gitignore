@@ -86,3 +86,4 @@ src/finetune
 src/eval/datasets
 src/eval/results
 src/sign_language_3d_avatar/evaluation/results
+data
