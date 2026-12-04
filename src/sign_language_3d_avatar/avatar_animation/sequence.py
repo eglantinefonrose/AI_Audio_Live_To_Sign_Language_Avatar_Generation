@@ -16,6 +16,10 @@ transition → … → repos. Les transitions interpolent toutes les articulatio
 douce, 12 images = 0,24 s) ; seules les directions comptent pour l'avatar, donc des
 signeurs de tailles différentes s'enchaînent sans saut.
 
+`assemble_video(phrases, durée)` fait de même pour toute une vidéo : chaque phrase
+commence à son horodatage, l'avatar est au repos entre les phrases ; une phrase plus
+longue que l'espace jusqu'à la suivante est accélérée (×1,3 au plus), puis déborde.
+
     uv run python src/sign_language_3d_avatar/avatar_animation/sequence.py index
     uv run python src/sign_language_3d_avatar/avatar_animation/sequence.py plan "MOI MAISON ALLER"
 """
@@ -39,6 +43,7 @@ POINTS = ("MOI", "TOI", "LUI", "NOUS", "VOUS", "EUX")
 LICENCE = ("Dérivé de LSFB-ISOL, CC BY-NC-SA 4.0 ; Meurant, Laurence (2015), Corpus LSFB, "
            "LSFB-Lab, FRS-FNRS et Université de Namur ; https://lsfb.info.unamur.be/")
 REST_FRAMES, TRANSITION, HOLD_MISSING, POINT_FRAMES = 15, 12, 30, 24
+MAX_SPEEDUP = 1.3                              # au-delà, les signes deviennent illisibles
 LETTER_FRAMES, LETTER_TRANSITION = 20, 6       # épellation : lettres de 0,4 s au plus, enchaînées en 0,12 s
 SUITES = {"décomposé": "composé", "épeler": "épelé"}   # statut -> type (étiquettes `A+B+…`)
 
@@ -242,15 +247,23 @@ def steps(gloss: str, p: dict) -> list[tuple[str, str | None, str]]:
     return [("absent", None, f"pas de signe ({p.get('statut', '?')}) : mot affiché")]
 
 
-def assemble(glosses: list[str], index: dict | None = None):
+def _torso(glosses: list[str], index: dict) -> dict[str, np.ndarray]:
+    """Torse de référence : celui du premier signe des gloses (ou du dictionnaire)."""
+    first = next((p["signe"] for p in map(lambda g: resolve(g, index), glosses)
+                  if p["type"] == "signe"), None)
+    return torso_of(load_sign(first or next(iter(index["signes"])), index))
+
+
+def assemble(glosses: list[str], index: dict | None = None, torso: dict | None = None,
+             hold_missing: int = HOLD_MISSING):
     """(articulations (T, 3) de la phrase, chronologie [(début, fin, glose, type, détail,
     étiquette)]) ; une entrée par signe joué : un mot épelé en a une par lettre (type
-    `lettre`), un composé une par signe (type `signe`)."""
+    `lettre`), un composé une par signe (type `signe`). `torso` : torse de référence
+    imposé (même repos d'une phrase à l'autre), sinon celui du premier signe.
+    `hold_missing` : images de repos pour un mot sans signe (affiché en sous-titre)."""
     index = index or load_index()
     plan = [(g, resolve(g, index)) for g in glosses]
-    first = next((p["signe"] for _, p in plan if p["type"] == "signe"), None)
-    ref = load_sign(first, index) if first else load_sign(next(iter(index["signes"])), index)
-    torso = torso_of(ref)
+    torso = torso or _torso(glosses, index)
     rest_one = rest_pose(torso)
     rest = {k: v[None] for k, v in rest_one.items()}
     parts, timeline, t = [_repeat(rest_one, REST_FRAMES)], [], REST_FRAMES
@@ -264,7 +277,7 @@ def assemble(glosses: list[str], index: dict | None = None):
             elif kind == "pointage":
                 clip = pointing(p["cible"], torso, rest_one)
             else:
-                clip = _repeat(rest_one, HOLD_MISSING)
+                clip = _repeat(rest_one, hold_missing)
             clip = {k: clip[k] for k in rest}                     # mêmes articulations partout
             n_trans = LETTER_TRANSITION if kind == previous == "lettre" else TRANSITION
             parts += [_blend(parts[-1], clip, n_trans), clip]
@@ -277,6 +290,57 @@ def assemble(glosses: list[str], index: dict | None = None):
     parts += [_blend(parts[-1], rest, TRANSITION), _repeat(rest_one, REST_FRAMES)]
     joints = {k: np.concatenate([part[k] for part in parts]) for k in rest}
     return joints, timeline
+
+
+def _resample(j: dict[str, np.ndarray], n: int) -> dict[str, np.ndarray]:
+    """Mêmes mouvements en n images (accélération) : interpolation linéaire."""
+    m = len(next(iter(j.values())))
+    x = np.linspace(0, m - 1, n)
+    i0 = np.floor(x).astype(int)
+    i1 = np.minimum(i0 + 1, m - 1)
+    w = (x - i0)[:, None]
+    return {k: v[i0] * (1 - w) + v[i1] * w for k, v in j.items()}
+
+
+def assemble_video(phrases: list[tuple[float, float, list[str]]], duration: float,
+                   index: dict | None = None, max_speedup: float = MAX_SPEEDUP,
+                   hold_missing: int = HOLD_MISSING):
+    """Toute une vidéo : phrases [(début s, fin s, gloses)] triées, durée de la vidéo (s).
+
+    Renvoie (articulations, chronologie de tous les signes en images absolues, bilan par
+    phrase {debut, signe_a, retard, vitesse, fin_signee} en secondes). La vidéo produite
+    dure au moins `duration` (plus si la dernière phrase déborde)."""
+    index = index or load_index()
+    torso = _torso([g for _, _, gl in phrases for g in gl], index)
+    rest_one = rest_pose(torso)
+    parts, timeline, report, t = [], [], [], 0
+    for k, (start, _end, glosses) in enumerate(phrases):
+        if not glosses:
+            continue
+        j, tl = assemble(glosses, index, torso, hold_missing)
+        j = {key: v[REST_FRAMES:-REST_FRAMES] for key, v in j.items()}   # repos géré ici
+        n = len(j["hip"])
+        target = int(round(start * FPS))
+        begin = max(t, target)                       # phrase précédente pas finie : on attend
+        nxt = phrases[k + 1][0] if k + 1 < len(phrases) else duration
+        window = max(1, int(round(nxt * FPS)) - begin)
+        speed = min(max_speedup, max(1.0, n / window))
+        m = max(1, int(round(n / speed)))
+        if m != n:
+            j = _resample(j, m)
+        if begin > t:
+            parts.append(_repeat(rest_one, begin - t))
+        parts.append(j)
+        timeline += [(begin + int((a - REST_FRAMES) * m / n), begin + int((b - REST_FRAMES) * m / n), *rest)
+                     for a, b, *rest in tl]
+        report.append({"debut": start, "signe_a": begin / FPS, "retard": (begin - target) / FPS,
+                       "vitesse": round(speed, 3), "fin_signee": (begin + m) / FPS})
+        t = begin + m
+    total = int(round(duration * FPS))
+    if t < total or not parts:
+        parts.append(_repeat(rest_one, max(1, total - t)))
+    joints = {k: np.concatenate([part[k] for part in parts]) for k in rest_one}
+    return joints, timeline, report
 
 
 def main() -> None:

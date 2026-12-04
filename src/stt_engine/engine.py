@@ -53,6 +53,9 @@ class STTEngine:
         self._frame_seconds = (
             audio_config.block_size / audio_config.sample_rate
         )
+        # Retard du texte sur l'audio (s) : un mot est émis ~0,5 s après avoir
+        # été prononcé. Lu dans la config du modèle au chargement.
+        self._text_delay = 0.5
 
     # -- chargement des modèles -----------------------------------------
     def _resolve_device(self, torch) -> str:
@@ -101,6 +104,8 @@ class STTEngine:
             lm, temp=self.config.temp, temp_text=self.config.temp_text
         )
         self._frame_size = int(self._mimi.sample_rate / self._mimi.frame_rate)
+        stt_config = getattr(checkpoint, "stt_config", None) or {}
+        self._text_delay = float(stt_config.get("audio_delay_seconds", self._text_delay))
         self._loaded = True
         log.info("Modèle STT chargé (trame=%d échantillons).", self._frame_size)
 
@@ -122,13 +127,15 @@ class STTEngine:
     def run(
         self,
         frame_iter: Iterator[np.ndarray],
-        on_sentence: Callable[[str], None],
+        on_sentence: Callable[[str, list[float], float], None],
         should_stop: Callable[[], bool],
     ) -> None:
         """Consomme les trames audio et émet les phrases complètes.
 
         :param frame_iter: itérateur bloquant de trames `float32`.
-        :param on_sentence: callback thread-safe appelé avec chaque phrase.
+        :param on_sentence: callback thread-safe appelé avec chaque phrase,
+            l'instant de début de chacun de ses mots et l'instant de fin de la
+            phrase, en secondes depuis le début de l'audio.
         :param should_stop: prédicat interrogé régulièrement pour l'arrêt.
         """
         if not self._loaded:
@@ -140,16 +147,22 @@ class STTEngine:
         )
         buffer = ""
         frames_since_word = 0
+        # Horloge du média : une étape du modèle = une trame Mimi (80 ms).
+        step_seconds = 1.0 / self._mimi.frame_rate
+        steps = 0
+        word_times: list[float] = []
+        last_word_end = 0.0
 
         def flush() -> None:
-            nonlocal buffer
+            nonlocal buffer, word_times
             # Normalise les espaces : supprime les bordures et réduit toute
             # suite d'espaces à une seule (au cas où un jeton `▁` doublerait
             # une espace déjà présente).
             sentence = " ".join(buffer.split())
             if len(sentence) >= self.config.min_sentence_chars:
-                on_sentence(sentence)
+                on_sentence(sentence, word_times, last_word_end)
             buffer = ""
+            word_times = []
 
         log.info("Boucle STT démarrée (pause VAD = %d trames).", pause_frames)
         with torch.no_grad(), self._mimi.streaming(1), self._lm_gen.streaming(1):
@@ -161,6 +174,7 @@ class STTEngine:
                 ).to(self._device)[None, None]
                 codes = self._mimi.encode(audio)  # [1, K, T]
                 for t in range(codes.shape[-1]):
+                    steps += 1
                     tokens = self._lm_gen.step(codes[:, :, t : t + 1])
                     if tokens is None:
                         # Phase de latence initiale du modèle.
@@ -179,7 +193,12 @@ class STTEngine:
                     # jeton ci-dessus, pas sur le contenu de la chaîne.
                     piece = self._decode_token(token_id)
                     if piece:
+                        # Instant où ce morceau a été prononcé dans le média.
+                        now = max(0.0, (steps - 1) * step_seconds - self._text_delay)
+                        if len((buffer + piece).split()) > len(buffer.split()):
+                            word_times.append(now)          # début d'un mot
                         buffer += piece
+                        last_word_end = now + step_seconds
                         frames_since_word = 0
 
         # Émet le reste éventuel à l'arrêt.
